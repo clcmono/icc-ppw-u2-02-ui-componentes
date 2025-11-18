@@ -1,0 +1,28 @@
+  <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">
+        🎯 Heurísticas de Usabilidad de Nielsen
+      </h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Implementación práctica de las 10 heurísticas fundamentales para crear interfaces de usuario excepcionales
+      </p>
+    </div>
+  
+  
+  
+  <div class="p-6 max-w-md mx-auto bg-white rounded shadow">
+      <h2 class="text-xl mb-4">Subir Archivo</h2>
+      
+      <!-- Sin indicadores de estado -->
+      <input type="file" (change)="onFileSelect($event)" class="mb-4">
+      
+      <!-- Botón sin feedback visual -->
+      <button (click)="uploadFile()" class="bg-blue-500 text-white px-4 py-2 rounded">
+        Subir
+      </button>
+      
+      <!-- Sin mostrar progreso -->
+      <div class="mt-4">
+        <p>Resultado aparecerá aquí...</p>
+      </div>
+    </div>
+  `
