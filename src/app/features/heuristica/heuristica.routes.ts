@@ -6,38 +6,33 @@ export const heuristicaRoutes: Routes = [
         path: 'visibilidad-estado-sistema',
         loadComponent: () => import('./estado-sistema.component/estado-sistema.component').then(m => m.EstadoSistemaComponent)
     },
-    // {
-    //     path: 'correspondencia-mundo-real',
-    //     loadComponent: () => import('./h1-page/h1-page').then(m => m.H1Page) // Temporal, cambiar por H2Page cuando esté listo
-    // },
-    // {
-    //     path: 'control-libertad-usuario',
-    //     loadComponent: () => import('./h1-page/h1-page').then(m => m.H1Page) // Temporal, cambiar por H3Page cuando esté listo
-    // },
-    // {
-    //     path: 'consistencia-estandares',
-    //     loadComponent: () => import('./h1-page/h1-page').then(m => m.H1Page) // Temporal, cambiar por H4Page cuando esté listo
-    // },
-    // {
-    //     path: 'prevencion-errores',
-    //     loadComponent: () => import('./h1-page/h1-page').then(m => m.H1Page) // Temporal, cambiar por H5Page cuando esté listo
-    // },
-    // {
-    //     path: 'reconocimiento-recordar',
-    //     loadComponent: () => import('./h1-page/h1-page').then(m => m.H1Page) // Temporal, cambiar por H6Page cuando esté listo
-    // },
-    // {
-    //     path: 'flexibilidad-eficiencia',
-    //     loadComponent: () => import('./h1-page/h1-page').then(m => m.H1Page) // Temporal, cambiar por H7Page cuando esté listo
-    // },
-    // {
-    //     path: 'diseno-estetico-minimalista',
-    //     loadComponent: () => import('./h1-page/h1-page').then(m => m.H1Page) // Temporal, cambiar por H8Page cuando esté listo
-    // },
-    // {
-    //     path: 'ayuda-reconocer-errores',
-    //     loadComponent: () => import('./h1-page/h1-page').then(m => m.H1Page) // Temporal, cambiar por H9Page cuando esté listo
-    // },
+    {
+        path: 'correspondencia-mundo-real',
+        loadComponent: () => import('./mundo-real.component/mundo-real.component').then(m => m.MundoRealComponent) // Temporal, cambiar por H2Page cuando esté listo
+    },
+    {
+        path: 'control-libertad-usuario',
+        loadComponent: () =>
+        import('./control-libertad.component/control-libertad.component')
+            .then(m => m.ControlLibertadComponent) // Temporal, cambiar por H3Page cuando esté listo
+    },
+    
+    {
+    path: 'consistencia-estandares',
+    loadComponent: () =>
+      import('./consistencia-estandares.component/consistencia-estandares.component')
+        .then(m => m.ConsistenciaEstandaresComponent)
+  },
+   
+    {
+        path: 'prevencion-errores',
+        loadComponent: () => import('./prevencion-errores.component/prevencion-errores.component').then(m => m.PrevencionErroresComponent) // Temporal, cambiar por H7Page cuando esté listo
+    },
+  
+    {
+        path: 'reconocimiento-recordar',
+        loadComponent: () => import('./reconocimiento-recordar.component/reconocimiento-recordar.component').then(m => m.ReconocimientoRecordarComponent) // Temporal, cambiar por H9Page cuando esté listo
+    },
     // {
     //     path: 'ayuda-documentacion',
     //     loadComponent: () => import('./h1-page/h1-page').then(m => m.H1Page) // Temporal, cambiar por H10Page cuando esté listo

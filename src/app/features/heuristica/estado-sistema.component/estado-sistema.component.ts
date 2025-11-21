@@ -1,4 +1,4 @@
-import { Component,input } from '@angular/core';
+import { Component,input,signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';;
 
@@ -10,31 +10,61 @@ import { FormsModule } from '@angular/forms';;
   
 })
 export class EstadoSistemaComponent {
-    selectedFile: File | null = null;
+   selectedFile: File | null = null;
+  isUploading = signal(false);
+  uploadComplete = signal(false);
+  progress = signal(0);
+  currentStatus = signal<'idle' | 'preparing' | 'uploading' | 'completed'>('idle');
   
   onFileSelect(event: any) {
     this.selectedFile = event.target.files[0];
+    if (this.selectedFile) {
+      this.currentStatus.set('preparing');
+      this.uploadComplete.set(false);
+      this.progress.set(0);
+    }
   }
   
   uploadFile() {
-    if (!this.selectedFile) return;
+    if (!this.selectedFile || this.isUploading()) return;
     
-    // Simula subida - SIN FEEDBACK AL USUARIO
-    setTimeout(() => {
-      console.log('Archivo subido');
-    }, 3000);
+    this.isUploading.set(true);
+    this.currentStatus.set('uploading');
+    this.progress.set(0);
+    
+    // Simula progreso realista de subida
+    const interval = setInterval(() => {
+      const currentProgress = this.progress();
+      if (currentProgress < 100) {
+        // Progreso irregular más realista
+        const increment = Math.random() * 15 + 5;
+        const newProgress = Math.min(currentProgress + increment, 100);
+        this.progress.set(Math.floor(newProgress));
+      } else {
+        clearInterval(interval);
+        this.isUploading.set(false);
+        this.uploadComplete.set(true);
+        this.currentStatus.set('completed');
+      }
+    }, 200);
   }
-
-numeroHeuristica = input.required<string>();
-  titulo = input.required<string>();
-  concepto = input.required<string>();
   
-  getIcon(): string {
-    const iconMap: { [key: string]: string } = {
-      '1': '👁️', '2': '🌍', '3': '🎮', '4': '📏', '5': '🚫',
-      '6': '💭', '7': '⚡', '8': '🎨', '9': '🆘', '10': '📚'
-    };
-    return iconMap[this.numeroHeuristica()] || '🔍';
+  getStatusIcon(): string {
+    switch (this.currentStatus()) {
+      case 'preparing': return '📋';
+      case 'uploading': return '⬆️';
+      case 'completed': return '✅';
+      default: return '💤';
+    }
+  }
+  
+  getStatusMessage(): string {
+    switch (this.currentStatus()) {
+      case 'preparing': return 'Listo para subir - Haz clic en el botón';
+      case 'uploading': return `Subiendo archivo... ${this.progress()}% completado`;
+      case 'completed': return '¡Archivo subido exitosamente al servidor!';
+      default: return 'Esperando selección de archivo...';
+    }
   }
 
 
